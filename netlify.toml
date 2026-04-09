@@ -1,0 +1,7 @@
+# Monorepo: install at repo root so workspace @gtguessr/shared links for the client.
+[build]
+  command = "npm ci && npm run build -w @gtguessr/shared && npm run build -w gt-cardle-client"
+  publish = "client/dist"
+
+[build.environment]
+  NODE_VERSION = "20"

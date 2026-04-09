@@ -1,0 +1,28 @@
+{
+  "name": "@gtguessr/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@colyseus/schema": "^2.0.35",
+    "papaparse": "^5.5.3",
+    "seedrandom": "^3.0.5"
+  },
+  "devDependencies": {
+    "@types/papaparse": "^5.5.2",
+    "@types/seedrandom": "^3.0.8",
+    "typescript": "^5.2.2"
+  }
+}

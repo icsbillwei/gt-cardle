@@ -5,9 +5,18 @@ interface GameHeaderProps {
   tries: number;
   isWon: boolean;
   isRevealed?: boolean;
+  opponentTries?: number | null;
+  opponentLabel?: string;
 }
 
-export function GameHeader({ timeElapsed, tries, isWon, isRevealed }: GameHeaderProps) {
+export function GameHeader({
+  timeElapsed,
+  tries,
+  isWon,
+  isRevealed,
+  opponentTries,
+  opponentLabel,
+}: GameHeaderProps) {
   return (
     <div className="glass rounded-xl p-4 mb-6">
       <div className="flex items-center justify-center space-x-8">
@@ -37,6 +46,25 @@ export function GameHeader({ timeElapsed, tries, isWon, isRevealed }: GameHeader
             <p className="text-2xl font-bold font-mono text-white">{tries}</p>
           </div>
         </div>
+
+        {opponentTries != null && opponentTries >= 0 && (
+          <>
+            <div className="w-px h-12 bg-white/10" />
+            <div className="flex items-center space-x-3">
+              <div className="p-2 rounded-lg bg-slate-500/20">
+                <Hash className="w-5 h-5 text-slate-300" />
+              </div>
+              <div>
+                <p className="text-xs text-white/50 uppercase tracking-wider font-medium">
+                  {opponentLabel || 'Opponent'}
+                </p>
+                <p className="text-2xl font-bold font-mono text-white/90">
+                  {opponentTries} tries
+                </p>
+              </div>
+            </div>
+          </>
+        )}
       </div>
       
       {/* Win Message */}
